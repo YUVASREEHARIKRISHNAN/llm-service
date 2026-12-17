@@ -1,0 +1,13 @@
+# Needs a .env file (copy .env.example). Backend: :8000, chat page: :3000
+services:
+  backend:
+    build: .
+    env_file: .env
+    environment:
+      ALLOWED_ORIGINS: http://localhost:3000
+    ports: ["8000:8000"]
+  frontend:
+    image: nginx:alpine
+    volumes: ["./frontend/public:/usr/share/nginx/html:ro"]
+    ports: ["3000:80"]
+    depends_on: [backend]
