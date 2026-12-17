@@ -1,1 +1,3 @@
-window.APP_CONFIG = { API_URL: "http://localhost:8000" };
+window.APP_CONFIG = {
+  API_URL: "https://llm-service-eeyb.onrender.com"
+};
