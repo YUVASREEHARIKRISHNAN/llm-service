@@ -115,3 +115,130 @@ Add your own images to `docs/screenshots/` (chat in light and dark mode, extract
 - "model not found": set `GEMINI_MODEL`, `GROQ_MODEL` or `NVIDIA_MODEL` to a current model.
 - 503 "No LLM provider is configured": no API keys are set.
 - Answers repeat instantly: that is the cache (send `"use_cache": false`).
+
+
+---
+
+# Lab 2 – Chat with Your Document (M2)
+
+## Overview
+
+Lab 2 extends the LLM Service with Retrieval-Augmented Generation (RAG). Users can upload or index a PDF document and ask questions based on its content.
+
+## RAG Architecture
+
+```text
+PDF Document
+     |
+     v
+PDF Parser
+     |
+     v
+Text Chunking
+(120 words, 30-word overlap)
+     |
+     v
+Embedding Generation
+     |
+     v
+FAISS Vector Store
+     |
+     +------------------+
+     |                  |
+     v                  v
+ Vector Search      BM25 Search
+     |                  |
+     +--------+---------+
+              |
+              v
+     Reciprocal Rank Fusion
+              |
+              v
+       Top 20 Candidates
+              |
+              v
+         Reranker
+              |
+              v
+        Top 5 Chunks
+              |
+              v
+       LLM Answer Generation
+              |
+              v
+       Answer with Citations
+```
+
+## RAG Components
+
+| Component | Implementation |
+|---|---|
+| PDF parsing | PyMuPDF |
+| Chunking | 120 words with 30-word overlap |
+| Embeddings | Sentence Transformers (`all-MiniLM-L6-v2`) |
+| Vector database | FAISS |
+| Keyword retrieval | BM25 |
+| Hybrid retrieval | Reciprocal Rank Fusion (RRF) |
+| Reranking | Cross-Encoder |
+| Final retrieval | Top 5 chunks from top 20 candidates |
+
+## Document Question Answering API
+
+### POST /answer
+
+Accepts a question and retrieves relevant information from the indexed document.
+
+Example request:
+
+```json
+{
+  "question": "What are the three most important criteria for an effective network?"
+}
+```
+
+The endpoint generates an answer using retrieved document content and provides page citations.
+
+## Evaluation
+
+The project includes 30 golden questions in:
+
+`evaluation/golden_questions.json`
+
+Run the evaluation:
+
+```bash
+python -m evaluation.evaluate
+```
+
+Run the first 10 questions:
+
+```bash
+python -m evaluation.evaluate --limit 10
+```
+
+Evaluation results are saved to:
+
+`evaluation/results.json`
+
+### Evaluation results
+
+| Retrieval method | Keyword recall |
+|---|---:|
+| Baseline vector search | 93.70% |
+| Improved hybrid retrieval and reranking | 94.54% |
+
+Improvement: 0.83 percentage points.
+
+*These are keyword coverage measurements from the evaluation run, not a measure of factual answer accuracy.*
+
+## Automated Testing
+
+Run the test suite:
+
+```bash
+pytest -q
+```
+
+GitHub Actions runs automated tests and a 10-question RAG evaluation.
+
+
