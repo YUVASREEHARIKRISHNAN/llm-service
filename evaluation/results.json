@@ -1,0 +1,172 @@
+{
+    "total_questions": 10,
+    "baseline_keyword_recall": 0.975,
+    "improved_keyword_recall": 0.975,
+    "improvement_percentage_points": 0.0,
+    "question_results": [
+        {
+            "id": 1,
+            "question": "What is a computer network?",
+            "baseline_score": 1.0,
+            "improved_score": 1.0,
+            "baseline_pages": [
+                2,
+                6,
+                11,
+                12,
+                29
+            ],
+            "improved_pages": [
+                2,
+                6,
+                11,
+                29
+            ]
+        },
+        {
+            "id": 2,
+            "question": "What are the three characteristics of an effective network?",
+            "baseline_score": 1.0,
+            "improved_score": 1.0,
+            "baseline_pages": [
+                2,
+                6,
+                9
+            ],
+            "improved_pages": [
+                2,
+                6,
+                9
+            ]
+        },
+        {
+            "id": 3,
+            "question": "What are the three most important criteria for an effective and efficient network?",
+            "baseline_score": 1.0,
+            "improved_score": 1.0,
+            "baseline_pages": [
+                2,
+                6,
+                9,
+                14
+            ],
+            "improved_pages": [
+                2,
+                6,
+                9,
+                37
+            ]
+        },
+        {
+            "id": 4,
+            "question": "What are the five components involved in a network process?",
+            "baseline_score": 1.0,
+            "improved_score": 1.0,
+            "baseline_pages": [
+                2,
+                14
+            ],
+            "improved_pages": [
+                2,
+                14,
+                18
+            ]
+        },
+        {
+            "id": 5,
+            "question": "What are the three key elements of a protocol?",
+            "baseline_score": 1.0,
+            "improved_score": 1.0,
+            "baseline_pages": [
+                2,
+                3,
+                10
+            ],
+            "improved_pages": [
+                2,
+                3,
+                9,
+                10
+            ]
+        },
+        {
+            "id": 6,
+            "question": "What are the three types of transmission modes?",
+            "baseline_score": 1.0,
+            "improved_score": 1.0,
+            "baseline_pages": [
+                3,
+                4,
+                20
+            ],
+            "improved_pages": [
+                3,
+                4,
+                14,
+                26
+            ]
+        },
+        {
+            "id": 7,
+            "question": "What is simplex transmission mode? Give an example.",
+            "baseline_score": 1.0,
+            "improved_score": 1.0,
+            "baseline_pages": [
+                3,
+                4,
+                5
+            ],
+            "improved_pages": [
+                3,
+                4
+            ]
+        },
+        {
+            "id": 8,
+            "question": "How does half-duplex transmission differ from full-duplex transmission?",
+            "baseline_score": 1.0,
+            "improved_score": 1.0,
+            "baseline_pages": [
+                4,
+                5
+            ],
+            "improved_pages": [
+                3,
+                4,
+                5
+            ]
+        },
+        {
+            "id": 9,
+            "question": "What are point-to-point and multipoint line configurations?",
+            "baseline_score": 0.75,
+            "improved_score": 0.75,
+            "baseline_pages": [
+                5,
+                6,
+                13
+            ],
+            "improved_pages": [
+                5,
+                6,
+                13
+            ]
+        },
+        {
+            "id": 10,
+            "question": "What is network topology, and what are its different types?",
+            "baseline_score": 1.0,
+            "improved_score": 1.0,
+            "baseline_pages": [
+                6,
+                7,
+                14
+            ],
+            "improved_pages": [
+                6,
+                7,
+                14
+            ]
+        }
+    ]
+}
